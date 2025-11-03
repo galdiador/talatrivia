@@ -1,0 +1,27 @@
+services:
+
+  db:
+    image: postgres:14
+    restart: always
+    shm_size: 128mb
+    ports:
+      - 5432:5432
+
+    environment:
+      POSTGRES_USER: padmin
+      POSTGRES_PASSWORD: ppassword
+      POSTGRES_DB: mydb
+
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
+
+  talatrivia:
+    image: galdiador/docker-talatrivia
+    restart: always
+    ports:
+      - 8000:8000
+  
